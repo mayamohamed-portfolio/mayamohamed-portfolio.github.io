@@ -357,7 +357,22 @@
     });
     /* her ask, Dec 29: pick the track you are hiring for and the work for it comes first */
     var TRACKS = { outdoor: 'Outdoor', pr: 'PR', marketing: 'Marketing' };
+    var NOTES = {
+      outdoor: 'Billboards, bus wraps, street structures and BTL activations, in the campaigns below.',
+      pr: 'Press, sponsors, delegations and events on the ground, from the real work.',
+      marketing: 'Campaigns end to end: the idea, the boards, the activations and the films.'
+    };
+    var DEFAULT_NOTE = 'Outdoor first: billboards, bus wraps, street structures and activations, then the campaigns behind them.';
+    function setNote(track) {
+      var note = document.querySelector('.work__note');
+      if (note) note.textContent = (!track || track === 'all') ? DEFAULT_NOTE : (NOTES[track] || DEFAULT_NOTE);
+      document.querySelectorAll('[data-track-pick]').forEach(function (b) {
+        b.classList.toggle('is-on', !!track && track !== 'all' && b.getAttribute('data-track-pick') === track);
+        b.setAttribute('aria-pressed', b.classList.contains('is-on') ? 'true' : 'false');
+      });
+    }
     function setTrack(track) {
+      setNote(track);
       if (!track || track === 'all') {
         steps = allSteps.slice();
         if (trackBtn) { trackBtn.hidden = true; trackBtn.textContent = ''; }
