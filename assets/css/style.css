@@ -3253,3 +3253,5 @@ html.js-sheet .case__blocks, html.js-sheet .case__block, html.js-sheet .case__li
 @media (max-width: 700px) {
   .workflow__track { font-size: 10px; padding: 6px 10px; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+.door.is-on { background: #5B0D28; border-color: #F18AB5; }
+.door.is-on .door__label { color: #F18AB5; }
