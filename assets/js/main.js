@@ -318,10 +318,12 @@
   (function () {
     var work = document.getElementById('work');
     if (!work) return;
-    var steps = Array.prototype.slice.call(work.querySelectorAll('.workgroup, .certs-sec'));
-    if (steps.length < 2) return;
+    var allSteps = Array.prototype.slice.call(work.querySelectorAll('.workgroup, .certs-sec'));
+    if (allSteps.length < 2) return;
+    var steps = allSteps.slice();
     var bar = document.getElementById('workflow');
     var count = document.getElementById('wfCount');
+    var trackBtn = document.getElementById('wfTrack');
     var next = bar && bar.querySelector('[data-step-next]');
     var prev = bar && bar.querySelector('[data-step-prev]');
     var i = 0;
@@ -329,8 +331,8 @@
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function show(n, scroll) {
       i = Math.max(0, Math.min(steps.length - 1, n));
-      steps.forEach(function (el, k) {
-        var on = k === i;
+      allSteps.forEach(function (el) {
+        var on = el === steps[i];
         el.classList.toggle('step-off', !on);
         el.classList.toggle('step-in', on);
         if (on) { el.classList.add('in'); el.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); }); }
@@ -353,6 +355,34 @@
       if (e.key === 'ArrowRight') show(i + 1);
       if (e.key === 'ArrowLeft') show(i - 1);
     });
+    /* her ask, Dec 29: pick the track you are hiring for and the work for it comes first */
+    var TRACKS = { outdoor: 'Outdoor', pr: 'PR', marketing: 'Marketing' };
+    function setTrack(track) {
+      if (!track || track === 'all') {
+        steps = allSteps.slice();
+        if (trackBtn) { trackBtn.hidden = true; trackBtn.textContent = ''; }
+      } else {
+        steps = allSteps.filter(function (el) {
+          if (el.classList.contains('certs-sec')) return true;
+          var t = (el.getAttribute('data-track') || '').split(/\s+/);
+          return t.indexOf(track) > -1;
+        });
+        if (!steps.length) steps = allSteps.slice();
+        if (trackBtn) {
+          trackBtn.hidden = false;
+          trackBtn.textContent = (TRACKS[track] || track) + ' only \u00b7 show everything';
+        }
+      }
+      show(0, true);
+    }
+    document.addEventListener('click', function (e) {
+      var pick = e.target.closest ? e.target.closest('[data-track-pick]') : null;
+      if (!pick) return;
+      e.preventDefault();
+      setTrack(pick.getAttribute('data-track-pick'));
+    });
+    if (trackBtn) trackBtn.addEventListener('click', function () { setTrack('all'); });
+
     show(0, false);
     /* jump links (used by the motion category) land on the right step */
     document.addEventListener('click', function (e) {
@@ -360,6 +390,7 @@
       if (!a) return;
       var target = document.getElementById(a.getAttribute('data-jump'));
       var idx = steps.indexOf(target);
+      if (idx === -1 && target) { steps = allSteps.slice(); if (trackBtn) { trackBtn.hidden = true; } idx = steps.indexOf(target); }
       if (idx > -1) { e.preventDefault(); show(idx, true); }
     });
     var m = (location.hash || '').match(/^#step-(\d+)$/);
@@ -379,7 +410,7 @@
       else { el.classList.remove('is-extra'); el.setAttribute('data-shown', '1'); el.classList.add('in'); }
     });
     btn.setAttribute('data-open', open ? '0' : '1');
-    btn.textContent = open ? 'View all 8 films' : 'Show fewer';
+    btn.textContent = open ? 'Show more films' : 'Show fewer';
     if (open) btn.scrollIntoView({ block: 'center' });
   });
 })();
@@ -864,34 +895,8 @@
   var closeEl = sheet.querySelector('.sheet__close');
   var doneEl = sheet.querySelector('.sheet__done');
 
-  var COPY = {
-    'beyti-case': {
-      summary: 'Coursework: a four-week launch for a new energy drink in a category that already has its leader: teaser, reveal, the AI ads, out-of-home and an activation programme.',
-      role: 'Concept, campaign direction, the AI ads, the campaign site',
-      skills: ['Campaign strategy', 'Brand positioning', 'Creative concepts', 'AI video', 'Out-of-home']
-    },
-    'edita-case': {
-      summary: 'Coursework: the activation half of the Beyti Energy launch: the Edita partnership, campus and supermarket activations, a booth and the highway boards.',
-      role: 'The partnership idea, the activation plan, the boards, the activation video',
-      skills: ['Brand collaboration', 'BTL activation', 'Sampling stations', 'Youth engagement']
-    },
-    'renewed-case': {
-      summary: 'Coursework: a national tourism campaign that defines Egypt to Egyptians first, built on \u00ab\u0639\u0631\u0641\u0647\u0645 \u0628\u0644\u062f\u0643\u00bb as the Grand Egyptian Museum opens.',
-      role: 'The campaign idea, the ad ideas, the deck and the designs, in a group of eight',
-      skills: ['Campaign planning', 'Tourism promotion', 'Creative communication', 'Team collaboration']
-    },
-    'yly-case': {
-      summary: 'PR and community work for a national youth initiative: press invitations, sponsor outreach and delegation logistics on the day.',
-      role: 'PR team, organising side',
-      skills: ['Media relations', 'Sponsor & partner outreach', 'Event coordination', 'Delegation logistics']
-    },
-    'agarly-case': {
-      summary: 'An academic internship project focused on PR, marketing, and campaign development, providing hands-on experience in applying professional communication and marketing concepts.',
-      role: 'The idea, the identity, the icons, the applications, the deck, the motion',
-      skills: ['Branding', 'Visual identity', 'Creative direction', 'Motion']
-    }
-  };
-
+  /* the project intro, its copy and its button are built into the page by
+     build.js from assets/data/sections.json; this only opens the sheet */
   document.documentElement.classList.add('js-sheet');
 
   function row(label, html) {
@@ -911,44 +916,30 @@
     return h;
   }
 
-  Object.keys(COPY).forEach(function (id) {
-    var coverImg = document.querySelector('#' + id + ' .case__hero img, #' + id + ' .case__grid img, #' + id + ' .agarlygrid img');
-    if (coverImg) { coverImg.setAttribute('loading', 'eager'); coverImg.setAttribute('fetchpriority', 'high'); }
-    var sec = document.getElementById(id);
-    if (!sec) return;
-    var title = sec.querySelector('.workgroup__title');
-    var chip = title && title.querySelector('.chip');
-    var cover = sec.querySelector('.case__hero img') || sec.querySelector('.case__grid img') || sec.querySelector('.agarlygrid img');
-
-    var intro = document.createElement('div');
-    intro.className = 'case__intro reveal in';
-    intro.innerHTML =
-      '<p class="case__summary">' + COPY[id].summary + '</p>' +
-      '<p class="case__role"><b>My role</b> ' + COPY[id].role + '</p>' +
-      '<ul class="case__skills">' + COPY[id].skills.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul>' +
-      '<button class="case__open" type="button" data-open-project="' + id + '">View project <span aria-hidden="true">&#8594;</span></button>';
-    if (cover) {
-      var cf = document.createElement('figure');
-      cf.className = 'case__coverfig';
-      var ci = document.createElement('img');
-      ci.src = cover.currentSrc || cover.getAttribute('src');
-      ci.alt = cover.alt || '';
-      ci.setAttribute('loading', 'eager');
-      cf.appendChild(ci);
-      intro.insertBefore(cf, intro.querySelector('.case__open'));
-    }
-    if (title && title.parentNode) title.parentNode.insertBefore(intro, title.nextSibling);
-
-    intro.querySelector('[data-open-project]').addEventListener('click', function () { openSheet(id, sec, title, chip, cover); });
+  [].slice.call(document.querySelectorAll('[data-open-project]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-open-project');
+      var sec = document.getElementById(id);
+      if (!sec) return;
+      var title = sec.querySelector('.workgroup__title');
+      var chip = title && title.querySelector('.chip');
+      var cover = sec.querySelector('.case__hero img') ||
+                  sec.querySelector('.case__grid img') ||
+                  sec.querySelector('.agarlygrid img') ||
+                  sec.querySelector('.case__coverfig img');
+      openSheet(id, sec, title, chip, cover);
+    });
   });
 
   function openSheet(id, sec, title, chip, cover) {
-    var copy = COPY[id] || {};
+    var sumSrc = sec.querySelector('.case__summary');
     titleEl.textContent = title ? title.childNodes[0].textContent.trim() : '';
     catEl.textContent = chip ? chip.textContent.trim() : '';
     catEl.hidden = !chip;
-    sumEl.textContent = copy.summary || '';
-    skillsEl.innerHTML = (copy.skills || []).map(function (k) { return '<li>' + k + '</li>'; }).join('');
+    sumEl.textContent = sumSrc ? sumSrc.textContent.trim() : '';
+    skillsEl.innerHTML = [].slice.call(sec.querySelectorAll('.case__skills li')).map(function (li) {
+      return '<li>' + li.innerHTML + '</li>';
+    }).join('');
     /* the project's main image already sits on the step card; the sheet shows the rest of the set */
     sheet.querySelector('.sheet__cover').hidden = true;
 
