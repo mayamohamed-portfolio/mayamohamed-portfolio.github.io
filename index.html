@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://mayamohamed-portfolio.github.io/assets/og-image.png" />
 <meta name="twitter:image:alt" content="Maya Mohamed — her illustrated character on a burgundy ground" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23881139'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' font-style='italic' font-weight='700' text-anchor='middle' fill='%23F7C2D7'%3EM%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/css/style.css?v=hello1" />
+<link rel="stylesheet" href="assets/css/style.css?v=tracks1" />
 </head>
 <body>
 
@@ -128,6 +128,52 @@
       <span class="badge__star">✳</span>
     </div>
 
+  </section>
+
+
+  <!-- ============ PICK YOUR TRACK ============ -->
+  <section class="section doors" id="doors">
+    <div class="doors__head">
+      <h2 class="section__title reveal">Pick where to <em>start.</em></h2>
+      <p class="doors__lede reveal">I apply for outdoor, PR and marketing. Pick the one you are hiring for, and the work that answers it comes first.</p>
+    </div>
+        <ul class="doors__grid">
+      <li class="reveal">
+        <button class="door" type="button" data-track-pick="outdoor">
+          <span class="door__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="30" height="20" rx="2"/><path d="M34 15h10v9H34"/><path d="M13 29v11M26 29v11M8 40h23"/></svg></span>
+          <span class="door__label">Outdoor</span>
+          <span class="door__sub">Billboards, bus wraps, street structures, BTL activations</span>
+        </button>
+      </li>
+      <li class="reveal">
+        <button class="door" type="button" data-track-pick="pr">
+          <span class="door__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M10 22a14 14 0 0 0 28 0M24 36v7M16 43h16"/></svg></span>
+          <span class="door__label">PR</span>
+          <span class="door__sub">Press, sponsors, delegations, events on the ground</span>
+        </button>
+      </li>
+      <li class="reveal">
+        <button class="door" type="button" data-track-pick="marketing">
+          <span class="door__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v11h8l14 9V10L13 19H5z"/><path d="M33 17a9 9 0 0 1 0 14"/><path d="M38 12a16 16 0 0 1 0 24"/></svg></span>
+          <span class="door__label">Marketing</span>
+          <span class="door__sub">Campaigns end to end, the activations, the campaign site</span>
+        </button>
+      </li>
+      <li class="reveal">
+        <button class="door" type="button" data-jump="ai-ads">
+          <span class="door__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="40" height="30" rx="3"/><path d="M19 18l11 6-11 6z"/><path d="M4 15h40"/></svg></span>
+          <span class="door__label">AI ads</span>
+          <span class="door__sub">The ad films, written, voiced and cut</span>
+        </button>
+      </li>
+      <li class="reveal">
+        <button class="door" type="button" data-jump="story-videos">
+          <span class="door__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="28" rx="3"/><path d="M6 22h36"/><path d="M10 14l8-8M24 14l8-8M38 14l6-6"/></svg></span>
+          <span class="door__label">AI films</span>
+          <span class="door__sub">Historical and story films</span>
+        </button>
+      </li>
+    </ul>
   </section>
 
   <section class="section about" id="about">
@@ -263,182 +309,40 @@
       <h2 class="section__title reveal">
         The work.
       </h2>
-      <p class="work__note reveal">Beyti Energy, Edita &times; Beyti, Egypt Renewed and AGARLY were coursework. The YLY work was real, for the initiative.</p>
+      <p class="work__note reveal">Outdoor first: billboards, bus wraps, street structures and activations, then the campaigns behind them.</p>
+      <p class="work__legend reveal"><span class="chip chip--real">Real project</span> ran, for a client or an initiative <span class="chip chip--academic">Academic project</span> coursework, not an executed campaign</p>
     </div>
 
     <div class="workflow" id="workflow" hidden>
       <button class="workflow__btn workflow__btn--prev" type="button" data-step-prev aria-label="Previous section">&#8592;</button>
       <span class="workflow__count" id="wfCount">01 / 08</span>
+      <button class="workflow__track" id="wfTrack" type="button" hidden></button>
       <button class="workflow__btn workflow__btn--next" type="button" data-step-next>Next <span aria-hidden="true">&#8594;</span></button>
     </div>
     <div class="panels" id="panels">
-<div class="workgroup case" id="yly-case">
-      <h3 class="workgroup__title">YLY <span class="chip">Real project</span></h3>
-
-      <div class="case__block">
-        <h4 class="case__sub"><span class="ar" lang="ar" dir="rtl">لأهلنا</span> initiative &mdash; PR</h4>
-        <div class="case__grid">
-          <figure class="case__hero"><img width="1100" height="825" src="assets/work/06-b.webp" alt="YLY team with children at a لأهلنا community event" loading="lazy" /></figure>
-          <figure><img width="1100" height="825" src="assets/work/06-a.webp" alt="A لأهلنا session in a village classroom" loading="lazy" /></figure>
-          <figure><img width="1100" height="825" src="assets/work/06.webp" alt="YLY volunteers leading a لأهلنا classroom session" loading="lazy" /></figure>
-        </div>
-        <div class="case__blocks">
-        <div class="case__four">
-          <h4 class="case__label">The brief</h4>
-          <p>Take a national youth initiative into the villages and fill the room with the right speakers, sponsors and press.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Scale</h4>
-          <p>About 100&ndash;120 beneficiaries, residents and small-business owners, on 9 December 2026, across three locations: Ezbet El-Nasr Youth Centre, schools in the area and door-to-door field work. Six programme tracks delivered with partner ministries, including the youth union and the Ministry of Youth and Sports.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Quick impact</h4>
-          <ul class="case__points"><li>100&ndash;120 beneficiaries from Ezbet El-Nasr, delivered across 3 sites: the youth centre, schools in the district and field outreach on foot, from 10 AM to 4 PM.</li><li>Nationally the initiative covers 27 governorates on 6 axes, with 7 partner ministries plus the Holding Company for Water and Wastewater and Kasr Al-Ainy Faculty of Medicine, Cairo University. Beyond the PR team, I brought a bank speaker for the financial-inclusion session, an HR speaker for YLY, and press coverage from Al Wafd.</li></ul>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">My role</h4>
-          <p>PR team: invited VIPs and speakers, ran sponsor and partner outreach, built the contact file, and handled press during the event.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Tools</h4>
-          <p>Email outreach, an Excel contact file, the initiative's own channels.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Deliverables</h4>
-          <ul class="case__points"><li>Invited the speakers and journalists, including Dr. Jihan Hassan Mostafa, Heba Mohamed of El Watan, and the bank speakers for the financial-inclusion session</li><li>Sponsor and partner outreach with banks, Telda, Meeza, Maxi Cola/Aqua Delta and Domty</li><li>Built the Cairo governorate contact file of VIPs, sponsors and media contacts, signed off by the coordinator</li><li>Handled press during the event</li></ul>
-        </div>
-      </div>
-      </div>
-    </div>
-
-<div class="workgroup case" id="chess-case">
-      <h3 class="workgroup__title">Chess Championship</h3>
-      <div class="case__grid">
-          <figure class="case__hero"><img width="780" height="585" src="assets/work/chess-1.webp" alt="A delegation arriving for the chess championship" loading="lazy" /></figure>
-          <figure><img width="1000" height="750" src="assets/work/chess.webp" alt="YLY team receiving a delegation at Cairo Airport" loading="lazy" /></figure>
-          <figure><img width="780" height="585" src="assets/work/chess-3.webp" alt="Guests with their welcome gift at Cairo Airport" loading="lazy" /></figure>
-      </div>
-      <p class="case__lead">PR and organising for the championship, and receiving the arriving delegation at Cairo airport: checking them off the manifest and escorting them to their coach.</p>
-      <div class="case__blocks">
-        <div class="case__four">
-          <h4 class="case__label">The brief</h4>
-          <p>A championship with foreign delegations landing in Cairo, every guest met, counted and moved.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">My role</h4>
-          <p>Organised the event and represented YLY at Cairo Airport, receiving the foreign delegation on 8 December.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Tools</h4>
-          <p>The delegation manifest, the arrival schedule, English and Russian on the ground.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Deliverables</h4>
-          <ul class="case__points"><li>Arrival reception at Terminal 2</li><li>Checked every delegate against the manifest before departure</li><li>Escorted guests to the coach and stayed with them while transport ran late</li></ul>
-        </div>
-      </div>
-
-    </div>
-
-<div class="workgroup case" id="beyti-case">
-      <h3 class="workgroup__title">Beyti Energy <span class="chip chip--academic">Academic Project</span></h3>
-      <div class="case__grid">
-        <figure class="case__hero"><img width="1170" height="652" src="assets/work/ooh-03.webp" alt="Beyti Energy teaser billboard: مش لبن... مش عصير؟" loading="eager" fetchpriority="high" /></figure>
-        <figure class="case__hero"><img width="1091" height="557" src="assets/work/ooh-13.webp" alt="Beyti Energy board carrying the slogan طاقة ماما تقدر تقول عليها آه" loading="lazy" /></figure>
-      </div>
-      <div class="case__blocks">
-        <div class="case__four">
-          <h4 class="case__label">The brief</h4>
-          <p>Launch a new energy drink in a category that already has its leader.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Objective</h4>
-          <p>Introduce Beyti Energy, build awareness of the name, and attach it to the family rather than the usual energy-drink image, under &laquo;<span class="ar" lang="ar" dir="rtl">طاقة ماما تقدر تقول عليها آه</span>&raquo;.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Target audience</h4>
-          <p>The Egyptian family: mothers, children and young people, plus university students on campus.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">My role</h4>
-          <p>Concept and campaign direction, the ad ideas, the four-week timeline, the AI ads and the campaign site.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Tools</h4>
-          <p>Canva, AI video generation, Gemini for concepts and copy.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Deliverables</h4>
-          <ul class="case__points"><li>The AI ads</li><li>The teaser and reveal boards</li><li>Out-of-home boards, a bus wrap and a street structure</li><li>The activation programme and the campaign site</li><li>Three written personas for the launch</li></ul>
-        </div>
-      </div>
-      <h4 class="case__sub">Out of home</h4>
-      <p class="case__note">Coursework, not a campaign that ran: these outdoor executions were designed for the university brief.</p>
-      <div class="oohgrid">
-          <figure class="ooh">
-            <span class="ooh__box"><img src="assets/work/ooh-04.webp" alt="Beyti Energy bus wrap, full side" width="981" height="626" loading="lazy" /></span>
-            <figcaption>Beyti Energy &middot; bus wrap</figcaption>
-          </figure>
-          <figure class="ooh">
-            <span class="ooh__box"><img src="assets/work/ooh-12.webp" alt="Beyti Energy board at dusk" width="1170" height="604" loading="lazy" /></span>
-            <figcaption>Beyti Energy &middot; billboard</figcaption>
-          </figure>
-          <figure class="ooh">
-            <span class="ooh__box"><img src="assets/work/ooh-07.webp" alt="طاقة ماما activation structure over a stairway" width="992" height="644" loading="lazy" /></span>
-            <figcaption>Beyti Energy &middot; street structure</figcaption>
-          </figure>
-          <figure class="ooh">
-            <span class="ooh__box"><img src="assets/work/beyti-flanking.webp" alt="Flanking execution: the Juhayna juice board and, beside it, the Beyti Energy board" width="950" height="430" loading="lazy" /></span>
-            <figcaption>Beyti Energy &middot; flanking the Juhayna board</figcaption>
-          </figure>
-      </div>
-      <p class="case__note">Juhayna appears inside this campaign as the competitive target of the brand attack, not as a client and not as a separate project of mine.</p>
-    </div>
-
-      <div class="workgroup case" id="edita-case">
+<div class="workgroup case" id="edita-case" data-track="outdoor marketing">
       <h3 class="workgroup__title">Edita &times; Beyti <span class="chip chip--academic">Academic Project</span></h3>
-      <h4 class="case__sub">Out of home</h4>
-      <p class="case__note">Coursework, not a campaign that ran: these outdoor executions were designed for the university brief.</p>
-      <div class="case__grid case__grid--two">
+      <div class="case__intro reveal in">
+        <p class="case__summary">Coursework: the Edita partnership. Highway boards, metro, bus wraps, a supermarket booth and campus activations.</p>
+        <p class="case__role"><b>My role</b> The partnership idea, the boards, the activation plan, the activation films</p>
+        <ul class="case__skills"><li>Out-of-home</li><li>BTL activation</li><li>Brand collaboration</li></ul>
+        <figure class="case__coverfig"><img src="assets/work/ooh-10.webp" alt="The two Edita and Beyti highway boards, the red Edita board and the blue Beyti answer" loading="eager" fetchpriority="high" /></figure>
+        <button class="case__open" type="button" data-open-project="edita-case">View project <span aria-hidden="true">&#8594;</span></button>
+      </div><h4 class="case__sub">Out of home</h4>
+<p class="case__note">Coursework, not a campaign that ran: these outdoor executions were designed for the university brief.</p>
+<div class="case__grid case__grid--two">
           <figure class="case__hero"><img width="949" height="531" src="assets/work/ooh-10.webp" alt="The two Edita and Beyti highway boards, the red Edita board and the blue Beyti answer" loading="lazy" /><figcaption>The two boards: the red Edita line and the blue Beyti answer</figcaption></figure>
           <figure><img width="1105" height="614" src="assets/work/edita-ooh-1.webp" alt="Edita and Beyti milkshake billboard carrying a single HoHos King bottle" loading="lazy" /><figcaption>Billboard: the HoHos King milkshake</figcaption></figure>
           <figure><img width="1004" height="911" src="assets/work/edita-ooh-2.webp" alt="Edita and Beyti milkshake billboard with the four flavours, above a street pillar wrapped as a MAGNUM bottle" loading="lazy" /><figcaption>The four flavours, with the pillar wrapped as a MAGNUM bottle</figcaption></figure>
           <figure><img width="903" height="485" src="assets/work/edita-ooh-3.webp" alt="Four bridge pillars wrapped as the four Edita and Beyti milkshake flavours at sunset" loading="lazy" /><figcaption>Four bridge pillars, one per flavour</figcaption></figure>
           <figure><img width="1007" height="330" src="assets/work/edita-ooh-4.webp" alt="Edita and Beyti milkshake campaign on a metro station wall and inside a metro car" loading="lazy" /><figcaption>The metro station wall and the car interior</figcaption></figure>
       </div>
-      <div class="case__blocks">
-        <div class="case__four">
-          <h4 class="case__label">The brief</h4>
-          <p>Take the launch out of the deck and put it in front of people, on campus and in the supermarket.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Objective</h4>
-          <p>One experience that joins drinks and snacks, with Edita adding new value and new occasions.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Target audience</h4>
-          <p>Young people, university and school students, and families.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">My role</h4>
-          <p>The partnership and activation idea, the campus programme, the booth, the highway boards and the activation video.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Tools</h4>
-          <p>Canva for the boards, AI video generation, Photoshop.</p>
-        </div>
-        <div class="case__four">
-          <h4 class="case__label">Deliverables</h4>
-          <ul class="case__points"><li>The Edita partnership plan</li><li>Campus ambassadors, competitions and sampling</li><li>A supermarket booth, the highway boards and the out-of-home set</li><li>The school activation video</li></ul>
-        </div>
-      </div>
-    
-      <h4 class="case__sub">The activation</h4>
-      <div class="case__grid case__grid--solo">
+<h4 class="case__sub">The activation</h4>
+<div class="case__grid case__grid--solo">
         <figure><img width="584" height="517" src="assets/work/ooh-14.webp" alt="Edita and Beyti activation booth in a supermarket, milkshakes made with Edita flavours" loading="lazy" /><figcaption>The booth: milkshakes made with Edita flavours</figcaption></figure>
       </div>
-      <h4 class="case__sub">The films</h4>
-      <div class="vgrid">
+<h4 class="case__sub">The films</h4>
+<div class="vgrid">
           <figure class="widefilm is-portrait">
             <video controls playsinline preload="none" class="shot" src="assets/work/edita-school-b.mp4" data-poster="assets/work/edita-school-b.webp"
                    aria-label="Edita x Beyti school activation: the prize wheel and the giant board game, 8 seconds"></video>
@@ -464,16 +368,195 @@
             <figcaption class="widefilm__cap">The boards from the road &middot; 19s</figcaption>
           </figure>
       </div>
-      <p class="case__line"><a class="live-link" href="https://canva.link/s3mbrnhtxznux76" target="_blank" rel="noopener">View full campaign presentation <span aria-hidden="true">&#8599;</span></a></p>
-    </div>
+<div class="case__blocks">
+        <div class="case__four">
+          <h4 class="case__label">The brief</h4>
+          <p>Take the launch out of the deck and put it in front of people, on campus and in the supermarket.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Objective</h4>
+          <p>One experience that joins drinks and snacks, with Edita adding new value and new occasions.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Target audience</h4>
+          <p>Young people, university and school students, and families.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">My role</h4>
+          <p>The partnership and activation idea, the campus programme, the booth, the highway boards and the activation video.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Tools</h4>
+          <p>Canva for the boards, AI video generation, Photoshop.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Deliverables</h4>
+          <ul class="case__points"><li>The Edita partnership plan</li><li>Campus ambassadors, competitions and sampling</li><li>A supermarket booth, the highway boards and the out-of-home set</li><li>The school activation video</li></ul>
+        </div>
+      </div>
+<p class="case__line"><a class="live-link" href="https://canva.link/s3mbrnhtxznux76" target="_blank" rel="noopener">View full campaign presentation <span aria-hidden="true">&#8599;</span></a></p>
+</div>
 
-<div class="workgroup case" id="renewed-case">
+<div class="workgroup case" id="beyti-case" data-track="outdoor marketing">
+      <h3 class="workgroup__title">Beyti Energy <span class="chip chip--academic">Academic Project</span></h3>
+      <div class="case__intro reveal in">
+        <p class="case__summary">Coursework: a four-week launch for a new energy drink against the category leader. Teaser, reveal, out-of-home, activations.</p>
+        <p class="case__role"><b>My role</b> Concept, campaign direction, the AI ads, the campaign site</p>
+        <ul class="case__skills"><li>Campaign strategy</li><li>Brand positioning</li><li>Out-of-home</li></ul>
+        <figure class="case__coverfig"><img src="assets/work/ooh-03.webp" alt="Beyti Energy teaser billboard: مش لبن... مش عصير؟" loading="eager" fetchpriority="high" /></figure>
+        <button class="case__open" type="button" data-open-project="beyti-case">View project <span aria-hidden="true">&#8594;</span></button>
+      </div><div class="case__grid">
+        <figure class="case__hero"><img width="1170" height="652" src="assets/work/ooh-03.webp" alt="Beyti Energy teaser billboard: مش لبن... مش عصير؟" loading="eager" fetchpriority="high" /></figure>
+        <figure class="case__hero"><img width="1091" height="557" src="assets/work/ooh-13.webp" alt="Beyti Energy board carrying the slogan طاقة ماما تقدر تقول عليها آه" loading="lazy" /></figure>
+      </div>
+<h4 class="case__sub">Out of home</h4>
+<p class="case__note">Coursework, not a campaign that ran: these outdoor executions were designed for the university brief.</p>
+<div class="oohgrid">
+          <figure class="ooh">
+            <span class="ooh__box"><img src="assets/work/ooh-04.webp" alt="Beyti Energy bus wrap, full side" width="981" height="626" loading="lazy" /></span>
+            <figcaption>Beyti Energy &middot; bus wrap</figcaption>
+          </figure>
+          <figure class="ooh">
+            <span class="ooh__box"><img src="assets/work/ooh-12.webp" alt="Beyti Energy board at dusk" width="1170" height="604" loading="lazy" /></span>
+            <figcaption>Beyti Energy &middot; billboard</figcaption>
+          </figure>
+          <figure class="ooh">
+            <span class="ooh__box"><img src="assets/work/ooh-07.webp" alt="طاقة ماما activation structure over a stairway" width="992" height="644" loading="lazy" /></span>
+            <figcaption>Beyti Energy &middot; street structure</figcaption>
+          </figure>
+          <figure class="ooh">
+            <span class="ooh__box"><img src="assets/work/beyti-flanking.webp" alt="Flanking execution: the Juhayna juice board and, beside it, the Beyti Energy board" width="950" height="430" loading="lazy" /></span>
+            <figcaption>Beyti Energy &middot; flanking the Juhayna board</figcaption>
+          </figure>
+      </div>
+<p class="case__note">Juhayna appears inside this campaign as the competitive target of the brand attack, not as a client and not as a separate project of mine.</p>
+<div class="case__blocks">
+        <div class="case__four">
+          <h4 class="case__label">The brief</h4>
+          <p>Launch a new energy drink in a category that already has its leader.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Objective</h4>
+          <p>Introduce Beyti Energy, build awareness of the name, and attach it to the family rather than the usual energy-drink image, under &laquo;<span class="ar" lang="ar" dir="rtl">طاقة ماما تقدر تقول عليها آه</span>&raquo;.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Target audience</h4>
+          <p>The Egyptian family: mothers, children and young people, plus university students on campus.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">My role</h4>
+          <p>Concept and campaign direction, the ad ideas, the four-week timeline, the AI ads and the campaign site.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Tools</h4>
+          <p>Canva, AI video generation, Gemini for concepts and copy.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Deliverables</h4>
+          <ul class="case__points"><li>The AI ads</li><li>The teaser and reveal boards</li><li>Out-of-home boards, a bus wrap and a street structure</li><li>The activation programme and the campaign site</li><li>Three written personas for the launch</li></ul>
+        </div>
+      </div>
+</div>
+
+<div class="workgroup case" id="yly-case" data-track="pr">
+      <h3 class="workgroup__title">YLY <span class="chip">Real project</span></h3>
+      <div class="case__intro reveal in">
+        <p class="case__summary">Real work: PR for a national youth initiative. Press invitations, sponsor outreach, the contact file, press on the day.</p>
+        <p class="case__role"><b>My role</b> PR team, organising side</p>
+        <ul class="case__skills"><li>Media relations</li><li>Sponsor outreach</li><li>Event coordination</li></ul>
+        <figure class="case__coverfig"><img src="assets/work/06-b.webp" alt="YLY team with children at a لأهلنا community event" loading="eager" fetchpriority="high" /></figure>
+        <button class="case__open" type="button" data-open-project="yly-case">View project <span aria-hidden="true">&#8594;</span></button>
+      </div><div class="case__block">
+        <h4 class="case__sub"><span class="ar" lang="ar" dir="rtl">لأهلنا</span> initiative &mdash; PR</h4>
+        <div class="case__grid">
+          <figure class="case__hero"><img width="1100" height="825" src="assets/work/06-b.webp" alt="YLY team with children at a لأهلنا community event" loading="lazy" /></figure>
+          <figure><img width="1100" height="825" src="assets/work/06-a.webp" alt="A لأهلنا session in a village classroom" loading="lazy" /></figure>
+          <figure><img width="1100" height="825" src="assets/work/06.webp" alt="YLY volunteers leading a لأهلنا classroom session" loading="lazy" /></figure>
+        </div>
+        <div class="case__blocks">
+        <div class="case__four">
+          <h4 class="case__label">The brief</h4>
+          <p>Take a national youth initiative into the villages and fill the room with the right speakers, sponsors and press.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Scale</h4>
+          <p>100&ndash;120 beneficiaries and small-business owners, 9 December 2026, across three sites in Ezbet El-Nasr.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Quick impact</h4>
+          <ul class="case__points"><li>3 sites: the youth centre, schools in the district and field outreach on foot.</li><li>Brought a bank speaker for the financial-inclusion session, an HR speaker for YLY, and press coverage from Al Wafd.</li></ul>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">My role</h4>
+          <p>PR team: invited VIPs and speakers, ran sponsor and partner outreach, built the contact file, and handled press during the event.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Tools</h4>
+          <p>Email outreach, an Excel contact file, the initiative's own channels.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Deliverables</h4>
+          <ul class="case__points"><li>Invited speakers and journalists, including Dr. Jihan Hassan Mostafa and Heba Mohamed of El Watan</li><li>Sponsor and partner outreach: banks, Telda, Meeza, Maxi Cola/Aqua Delta and Domty</li><li>Built the Cairo contact file of VIPs, sponsors and press</li></ul>
+        </div>
+      </div>
+      </div>
+</div>
+
+<div class="workgroup case" id="chess-case" data-track="pr">
+      <h3 class="workgroup__title">YLY &middot; Chess Championship <span class="chip chip--real">Real project</span></h3>
+<div class="case__grid">
+          <figure class="case__hero"><img width="780" height="585" src="assets/work/chess-1.webp" alt="A delegation arriving for the chess championship" loading="lazy" /></figure>
+          <figure><img width="1000" height="750" src="assets/work/chess.webp" alt="YLY team receiving a delegation at Cairo Airport" loading="lazy" /></figure>
+          <figure><img width="780" height="585" src="assets/work/chess-3.webp" alt="Guests with their welcome gift at Cairo Airport" loading="lazy" /></figure>
+      </div>
+<p class="case__lead">PR and organising for the championship, and receiving the arriving delegation at Cairo airport: checking them off the manifest and escorting them to their coach.</p>
+<div class="case__blocks">
+        <div class="case__four">
+          <h4 class="case__label">The brief</h4>
+          <p>A championship with foreign delegations landing in Cairo, every guest met, counted and moved.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">My role</h4>
+          <p>Organised the event and represented YLY at Cairo Airport, receiving the foreign delegation on 8 December.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Tools</h4>
+          <p>The delegation manifest, the arrival schedule, English and Russian on the ground.</p>
+        </div>
+        <div class="case__four">
+          <h4 class="case__label">Deliverables</h4>
+          <ul class="case__points"><li>Arrival reception at Terminal 2</li><li>Checked every delegate against the manifest before departure</li><li>Escorted guests to the coach and stayed with them while transport ran late</li></ul>
+        </div>
+      </div>
+</div>
+
+<div class="workgroup case" id="renewed-case" data-track="marketing">
       <h3 class="workgroup__title">Egypt Renewed <span class="chip chip--academic">Academic Project</span></h3>
-      <div class="case__grid">
+      <div class="case__intro reveal in">
+        <p class="case__summary">Coursework: a national tourism campaign that defines Egypt to Egyptians first, built on «عرفهم بلدك» as the Grand Egyptian Museum opens.</p>
+        <p class="case__role"><b>My role</b> The campaign idea, the ad ideas, the deck and the designs, in a group of eight</p>
+        <ul class="case__skills"><li>Campaign planning</li><li>Creative communication</li><li>Tourism</li></ul>
+        <figure class="case__coverfig"><img src="assets/work/03.webp" alt="Egypt Renewed bus wrap with the campaign emblem" loading="eager" fetchpriority="high" /></figure>
+        <button class="case__open" type="button" data-open-project="renewed-case">View project <span aria-hidden="true">&#8594;</span></button>
+      </div><div class="case__grid">
         <figure class="case__hero"><img width="900" height="675" src="assets/work/03.webp" alt="Egypt Renewed bus wrap with the campaign emblem" loading="lazy" /></figure>
         <figure><img width="982" height="759" src="assets/work/egypt-renewed-trifold.jpg" alt="The Egypt Renewed trifold brochure, navy and gold: the sphinx-and-pyramid mark, Rediscover the Gift of the Nile, the website and contact lines and Plan Your Journey" loading="lazy" /><figcaption>The trifold brochure</figcaption></figure>
       </div>
-      <div class="case__blocks">
+<h4 class="case__sub">The campaign ad</h4>
+<figure class="widefilm case__film">
+        <video controls playsinline preload="none" class="shot" src="assets/work/egypt-film.mp4" data-poster="assets/work/egypt-film.webp"
+               aria-label="Egypt Renewed campaign ad: students at the Grand Egyptian Museum, the gallery and the statues, then two friends in front of the pyramids, 65 seconds"></video>
+        <span class="widefilm__btn" aria-hidden="true">&#9654;</span>
+        <figcaption class="widefilm__cap">65 seconds &middot; press play for sound</figcaption>
+      </figure>
+<h4 class="case__sub">The vertical cut</h4>
+<figure class="widefilm case__film is-vertical">
+        <video controls playsinline preload="none" class="shot" src="assets/work/egypt-vertical.mp4" data-poster="assets/work/egypt-vertical.webp"
+               aria-label="Egypt Renewed vertical cut: Saint Catherine, Dahab, the Egyptian Museum interior and a cartoon pharaoh, 77 seconds"></video>
+        <span class="widefilm__btn" aria-hidden="true">&#9654;</span>
+        <figcaption class="widefilm__cap">77 seconds &middot; the vertical cut &middot; press play for sound</figcaption>
+      </figure>
+<div class="case__blocks">
         <div class="case__four">
           <h4 class="case__label">The brief</h4>
           <p>Define Egypt to Egyptians first, as the Grand Egyptian Museum opens: &laquo;#<span class="ar" lang="ar" dir="rtl">عرفهم بلدك</span>&raquo;.</p>
@@ -499,42 +582,31 @@
           <ul class="case__points"><li>The campaign deck, with the identity and its rationale</li><li>The campaign ad and a vertical cut</li><li>The bus wrap design</li><li>Audience, competitor and SWOT work in the deck</li></ul>
         </div>
       </div>
-    
-      <h4 class="case__sub">The campaign ad</h4>
-      <figure class="widefilm case__film">
-        <video controls playsinline preload="none" class="shot" src="assets/work/egypt-film.mp4" data-poster="assets/work/egypt-film.webp"
-               aria-label="Egypt Renewed campaign ad: students at the Grand Egyptian Museum, the gallery and the statues, then two friends in front of the pyramids, 65 seconds"></video>
-        <span class="widefilm__btn" aria-hidden="true">&#9654;</span>
-        <figcaption class="widefilm__cap">65 seconds &middot; press play for sound</figcaption>
-      </figure>
-      <h4 class="case__sub">The vertical cut</h4>
-      <figure class="widefilm case__film is-vertical">
-        <video controls playsinline preload="none" class="shot" src="assets/work/egypt-vertical.mp4" data-poster="assets/work/egypt-vertical.webp"
-               aria-label="Egypt Renewed vertical cut: Saint Catherine, Dahab, the Egyptian Museum interior and a cartoon pharaoh, 77 seconds"></video>
-        <span class="widefilm__btn" aria-hidden="true">&#9654;</span>
-        <figcaption class="widefilm__cap">77 seconds &middot; the vertical cut &middot; press play for sound</figcaption>
-      </figure>
-      <p class="case__line"><a class="live-link" href="https://canva.link/jhg9mjbclhalsfn" target="_blank" rel="noopener">View full campaign presentation <span aria-hidden="true">&#8599;</span></a></p>
-    </div>
+<p class="case__line"><a class="live-link" href="https://canva.link/jhg9mjbclhalsfn" target="_blank" rel="noopener">View full campaign presentation <span aria-hidden="true">&#8599;</span></a></p>
+</div>
 
-
-
-      <div class="workgroup case" id="agarly-case">
+<div class="workgroup case" id="agarly-case" data-track="marketing">
       <h3 class="workgroup__title">AGARLY <span class="chip chip--academic">Academic Project</span><img class="case__mark" src="assets/work/agarly-mark.webp" alt="The AGARLY wordmark" width="540" height="124" loading="lazy" /></h3>
-      <div class="agarlygrid">
+      <div class="case__intro reveal in">
+        <p class="case__summary">Academic internship project: brand identity and campaign for a multi-service rental app.</p>
+        <p class="case__role"><b>My role</b> The idea, the identity, the icons, the applications, the deck, the motion</p>
+        <ul class="case__skills"><li>Branding</li><li>Visual identity</li><li>Motion</li></ul>
+        <figure class="case__coverfig"><img src="assets/work/04-logo.webp" alt="AGARLY identity: the shield lockup with its category icons" loading="eager" fetchpriority="high" /></figure>
+        <button class="case__open" type="button" data-open-project="agarly-case">View project <span aria-hidden="true">&#8594;</span></button>
+      </div><div class="agarlygrid">
         <figure><img width="360" height="345" src="assets/work/04-logo.webp" alt="AGARLY identity: the shield lockup with its category icons" loading="lazy" /><figcaption>Brand identity &mdash; the AGARLY shield, its category icons and the name lockup</figcaption></figure>
       </div>
-      <figure class="widefilm case__film">
+<figure class="widefilm case__film">
         <video controls playsinline preload="none" class="shot" src="assets/work/agarly-motion.mp4" data-poster="assets/work/agarly-motion.webp"
                aria-label="The AGARLY motion version: the shield mark with the service icons orbiting, ending on www.agarly.com, 49 seconds"></video>
         <span class="widefilm__btn" aria-hidden="true">&#9654;</span>
         <figcaption class="widefilm__cap">The motion version &middot; 49 seconds &middot; press play for sound</figcaption>
       </figure>
-      <div class="case__block">
+<div class="case__block">
         <h4 class="case__sub">The insight</h4>
         <p>AGARLY does many things at once: clothes, cars, homes, groceries and rides. So the categories sit inside one shield, which reads as a badge you can trust, and the name runs across the middle so the mark still says who it is when the icons are too small to read.</p>
       </div>
-      <div class="case__blocks">
+<div class="case__blocks">
         <div class="case__four">
           <h4 class="case__label">The brief</h4>
           <p>Build an identity from nothing, for an app that does clothes, cars, homes, groceries and rides.</p>
@@ -560,14 +632,13 @@
           <ul class="case__points"><li>One shield lockup across every surface</li><li>The icon set and the name lockup</li><li>The motion version</li><li>The campaign deck</li></ul>
         </div>
       </div>
+<p class="case__line"><a class="live-link" href="https://canva.link/hrb6hb5ugrzrzk1" target="_blank" rel="noopener">View full campaign presentation <span aria-hidden="true">&#8599;</span></a></p>
+</div>
 
-      <p class="case__line"><a class="live-link" href="https://canva.link/hrb6hb5ugrzrzk1" target="_blank" rel="noopener">View full campaign presentation <span aria-hidden="true">&#8599;</span></a></p>
-    </div>
-
-<div class="workgroup" id="ai-ads">
+<div class="workgroup" id="ai-ads" data-track="marketing">
       <h3 class="workgroup__title">Advertising &amp; commercial ads</h3>
-      <p class="workgroup__note">Coursework: the ads from the Beyti Energy campaign, shown as a set.</p>
-      <div class="grid">
+<p class="workgroup__note">Coursework: the ads from the Beyti Energy campaign, shown as a set.</p>
+<div class="grid">
       <!-- 02 -->
       <article class="card card--wide card--films reveal">
         <div class="card__index"><span>01</span></div>
@@ -649,12 +720,11 @@
         </div>
       </article>
       </div>
-    </div>
+</div>
 
-      
-<div class="workgroup workgroup--compact" id="story-videos">
+<div class="workgroup" id="story-videos" data-track="marketing">
       <h3 class="workgroup__title">AI storytelling &amp; historical films</h3>
-      <div class="grid">
+<div class="grid">
       <article class="card card--cinema reveal">
         <div class="card__index"><span>01</span></div>
         <figure class="widefilm" data-name="06b">
@@ -700,6 +770,9 @@
           </div>
         </div>
       </article>
+      </div>
+<h4 class="case__sub">More films</h4>
+<div class="grid">
       <article class="card card--cinema reveal is-extra">
         <div class="card__index"><span>04</span></div>
         <figure class="widefilm" data-name="07c">
@@ -777,9 +850,8 @@
         </div>
       </article>
       </div>
-      <button class="morebtn" type="button" data-more-videos data-open="0">View all 8 films</button>
-    </div>
-
+<button class="morebtn" type="button" data-more-videos data-open="0">Show more films</button>
+</div>
 
     <div class="panel" id="advertising" data-panel="advertising">
         
@@ -802,7 +874,7 @@
     </div>
 
       <div class="certs-sec" id="certificates">
-        <div class="section__head">
+<div class="section__head">
       <h2 class="section__title reveal">
         Certificates.
       </h2>
@@ -889,7 +961,8 @@
     </div>
   </div>
 </div>
-    </div>
+</div>
+
   </section>
 
 <section class="xp" id="experience">
@@ -1008,6 +1081,6 @@
 </div>
 </main>
 
-<script src="assets/js/main.js?v=e1306330"></script>
+<script src="assets/js/main.js?v=tracks1"></script>
 </body>
 </html>
